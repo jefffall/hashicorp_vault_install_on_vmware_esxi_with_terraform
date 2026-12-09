@@ -1,0 +1,7 @@
+vault
+*.zip
+*.ova
+.terraform/
+*.tfstate*
+vault-init.json
+*.tfvars

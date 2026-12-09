@@ -1,0 +1,35 @@
+#cloud-config
+hostname: ${hostname}
+fqdn: ${hostname}.local
+manage_etc_hosts: true
+
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/netplan/99-static.yaml
+    permissions: '0600'
+    content: |
+      network:
+        version: 2
+        ethernets:
+          primary_nic:
+            match:
+              name: "e*"
+            dhcp4: false
+            addresses:
+              - ${ip_address}/24
+            routes:
+              - to: default
+                via: 192.168.1.254
+            nameservers:
+              addresses:
+
+runcmd:
+  - rm -f /etc/netplan/50-cloud-init.yaml
+  - netplan apply

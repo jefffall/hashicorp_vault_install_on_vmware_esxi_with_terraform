@@ -1,0 +1,6 @@
+git remote add origin https://github.com/jefffall/hashicorp_vault_install_on_vmware_esxi_with_terraform.git
+git branch -M main
+git push -u origin main
+
+# use token for password.
+
